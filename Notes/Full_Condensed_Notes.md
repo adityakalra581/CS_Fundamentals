@@ -721,81 +721,382 @@ print(queue.popleft()) # dequeue -> A
 
 ## Chapter 8: Computer Networks — I
 
-**Why networks?** Resource sharing, communication, centralized data management, cost reduction.
+### 8.1 What is a computer network?
+A **computer network** is a group of two or more computers and devices connected together, using wired or wireless media, so that they can share data and resources.
 
-**Types of Networks by geographical spread**
-| Type | Range |
+**Advantages:** resource sharing (printers, files, internet connection), fast communication (email, chat), centralised data and backup, lower cost (shared hardware and software), and better reliability (data can be copied on more than one machine).
+**Disadvantages:** security risks (unauthorised access, viruses spreading from one machine to all), high set-up cost, dependence on the server (if it fails, users are affected), and the need for a skilled administrator.
+
+**Components of a network**
+| Component | Role |
 |---|---|
-| PAN | ~10m (e.g., Bluetooth) |
-| LAN | Single building/campus |
-| MAN | A city |
-| WAN | Country/globe (e.g., Internet) |
+| Node (workstation / host) | Any device on the network that can send or receive data (computer, printer, phone) |
+| Server | A powerful computer that provides services or resources to other computers |
+| Client | A computer that requests services from a server |
+| NIC (Network Interface Card) | Hardware that connects a device to the network; has a unique MAC address |
+| Transmission media | The cable or wireless channel that carries the signal |
+| Connecting devices | Hub, switch, router, modem, etc. |
+| Protocols | The rules that govern how data is sent and received |
+| Network operating system | Software that manages the network resources and users |
 
-**Evolution of networking**
-- **ARPANET**: the precursor to the modern Internet, developed for research/defense communication.
-- **The Internet**: the global network of interconnected networks.
-- **Interspace**: a client-server software enabling real-time, simultaneous collaboration (e.g., shared virtual spaces) — a less commonly tested but still mentioned historical term.
+---
 
-**Switching Techniques**
-- **Circuit Switching**: dedicated path for the entire session (e.g., traditional telephone calls) — reliable, but wastes capacity when idle.
-- **Message Switching**: entire message sent as one unit, stored and forwarded hop-by-hop.
-- **Packet Switching**: data broken into packets, routed independently, reassembled at destination (how the Internet works) — efficient bandwidth use.
+### 8.2 Types of networks
 
-**Transmission Media — Wired**
-- **Twisted Pair Cable**: cheap, moderate speed, used in telephone/LAN.
-- **Coaxial Cable**: better shielding, higher bandwidth, used in cable TV.
-- **Optical Fiber**: highest speed, immune to electromagnetic interference, expensive.
+**(a) Based on geographical spread**
+| | PAN | LAN | MAN | WAN |
+|---|---|---|---|---|
+| Full form | Personal Area Network | Local Area Network | Metropolitan Area Network | Wide Area Network |
+| Range | A few metres (about 10 m) | One building or campus (up to a few km) | A city or town | Countries or the whole world |
+| Speed | Low to moderate | High | Moderate to high | Lower than LAN (depends on links) |
+| Owned by | One person | One organisation | Usually a company or the local authority | Many organisations; leased lines or ISPs |
+| Cost | Very low | Low | Moderate | High |
+| Example | Mobile with Bluetooth earbuds | School computer lab | Cable TV network of a city | The Internet |
 
-**Transmission Media — Wireless**
-- **Microwave**: line-of-sight, long-distance tower-to-tower links.
-- **Radio Wave**: omnidirectional, can penetrate walls, used in Wi-Fi.
-- **Satellite**: covers very large areas, used for remote connectivity and GPS.
+**(b) Based on the roles of the components**
+| | Peer-to-Peer (P2P) | Client-Server |
+|---|---|---|
+| Structure | All computers are equal; each is both client and server | Dedicated server(s) serve many clients |
+| Control | No central control; each user manages their own resources | Centralised control, security and backup on the server |
+| Cost | Cheap, no special server needed | Costly (server hardware and administrator) |
+| Suitable for | Small networks (home, small office) | Large networks (offices, banks, schools) |
+| Failure | One computer failing hardly matters | Server failure affects all clients |
 
-**Network Topologies**
-- **Bus**: single shared cable; cheap but one failure can break the whole network.
-- **Star**: all devices connect to a central hub/switch; easy to manage, but hub failure affects everyone.
-- **Tree**: hierarchical combination of star networks; scalable but depends on the backbone/root.
-(Ring and Mesh are also worth knowing from general networking theory even where not explicitly listed in this book's edition — check your sample paper.)
+---
+
+### 8.3 Evolution of networking
+- **ARPANET:** Advanced Research Projects Agency Network, started in 1969 with funding from the US Department of Defense. It was the first packet-switching network and linked a few universities and research centres. It is the ancestor of the Internet.
+- **The Internet:** a worldwide **network of networks** that uses the **TCP/IP** protocols. ARPANET adopted TCP/IP in 1983, and the network grew into the Internet as more networks joined.
+- **Interspace:** client-server software that lets many users communicate online in real time through audio, video and text chat, often in shared (3D) virtual spaces. It extends the idea of networking beyond web pages.
+
+---
+
+### 8.4 Switching techniques
+**Switching** decides how data travels from the sender to the receiver across a network of nodes.
+
+| | Circuit switching | Message switching | Packet switching |
+|---|---|---|---|
+| How it works | A dedicated physical path is set up before data transfer and kept for the whole session | The whole message is sent to the next node, stored, then forwarded (store and forward) | The message is broken into small packets; each packet is routed independently and reassembled at the destination |
+| Path | Fixed, dedicated | Not fixed | Not fixed (packets may take different routes) |
+| Delay | Setup delay, then no delay | High (the entire message is stored at each node) | Low, and shorter than message switching |
+| Bandwidth use | Poor; the line is reserved even when idle | Better than circuit switching | Best; the line is shared by many users |
+| Reliability | Good once connected | Messages can be lost if a node fails | Lost packets can be re-sent |
+| Example | Traditional telephone call | Old telegraph and email-style systems | The Internet |
+
+---
+
+### 8.5 Data communication terminology
+- **Sender / receiver / message / medium / protocol:** the five parts of any communication.
+- **Channel:** the path (medium) over which the signal travels.
+- **Bandwidth:** the range of frequencies a channel can carry (measured in **Hz**, KHz, MHz) for analog signals. For digital channels it also means the maximum data a channel can carry per second.
+- **Data transfer rate:** the amount of data actually transferred per second, measured in **bits per second (bps)**: Kbps, Mbps, Gbps, Tbps. (Board answers usually take 1 Kbps = 1024 bps and 1 Mbps = 1024 Kbps; some sources use 1000. **1 Byte = 8 bits**, so 1 MBps = 8 Mbps.)
+- **Baud:** the number of signal changes (symbols) per second on a channel.
+- **Noise and attenuation:** unwanted signals that disturb the data, and the weakening of a signal as it travels, which is why repeaters are used.
+
+**Numerical example:** how long to transfer a 20 MB file on a 10 Mbps link?
+Size in bits = 20 x 8 = 160 Mb. Time = 160 / 10 = **16 seconds**.
+
+---
+
+### 8.6 Transmission media
+
+**Transmission media** are the physical or wireless paths that carry data between devices. They are divided into **guided (wired)** and **unguided (wireless)** media.
+
+#### Guided media (the signal travels through a physical cable)
+
+**1. Twisted pair cable**
+- Two insulated copper wires twisted around each other to reduce interference. Two types: **UTP** (Unshielded) and **STP** (Shielded, with a metal shield).
+- Used in telephone lines and in LANs (Ethernet, with RJ-45 connectors).
+- *Advantages:* cheap, light, flexible, easy to install and maintain.
+- *Disadvantages:* low bandwidth, affected by electromagnetic interference, works over short distances only (about 100 m for Ethernet) before needing a repeater.
+
+**2. Coaxial cable**
+- A central copper conductor, surrounded by insulation, then a metal mesh shield, then an outer plastic jacket. Used for cable TV and older Ethernet networks.
+- *Advantages:* higher bandwidth and better protection from interference than twisted pair; can run longer distances.
+- *Disadvantages:* costlier and bulkier than twisted pair, harder to install, one break can stop the whole bus.
+
+**3. Optical fibre**
+- A thin glass or plastic core that carries data as **pulses of light** by total internal reflection. Two types: single-mode (long distance) and multi-mode.
+- *Advantages:* very high speed and bandwidth, very long distances, no electromagnetic interference, hard to tap so highly secure, thin and light.
+- *Disadvantages:* expensive, installation and joining need special skill, fragile, and light travels one way only (two fibres are needed for two-way communication).
+
+**Guided media compared**
+| | Twisted pair | Coaxial | Optical fibre |
+|---|---|---|---|
+| Signal carried | Electrical | Electrical | Light |
+| Speed / bandwidth | Low | Medium | Very high |
+| Cost | Lowest | Medium | Highest |
+| Interference | Affected | Less affected | Not affected |
+| Distance | Short | Medium | Long |
+| Installation | Easiest | Moderate | Difficult |
+| Typical use | Telephone, LAN | Cable TV | Backbone links, long-distance and high-speed links |
+
+#### Unguided media (the signal travels through the air or space)
+
+**1. Microwave (terrestrial microwave)**
+- High-frequency waves sent between **towers in line of sight**, which are placed tens of kilometres apart.
+- *Advantages:* no cables to lay (useful over rivers, hills or difficult land), high data rate, cheaper than laying cable over long distances.
+- *Disadvantages:* towers must see each other, affected by rain and weather, can be intercepted, high set-up and maintenance cost.
+
+**2. Radio waves**
+- Travel in all directions (**omnidirectional**) and can pass through walls. Used in radio and TV broadcasting, mobile networks and Wi-Fi.
+- *Advantages:* cheap, no line of sight needed, supports mobile devices.
+- *Disadvantages:* easily affected by interference and weather, less secure (anyone in range can listen), limited bandwidth for a given band.
+
+**3. Satellite microwave**
+- Signals go up to a satellite (**uplink**), which amplifies and sends them back down (**downlink**) to a receiver. Used for TV broadcasting, GPS and remote or rural connectivity.
+- *Advantages:* covers a very large area, works where cables cannot reach, useful for global broadcasting.
+- *Disadvantages:* very expensive to set up, long signal delay because of the distance, affected by bad weather, needs costly ground equipment.
+
+**4. Other unguided media**
+- **Infrared:** short range, line of sight only, cannot pass through walls (TV remote, short links). Secure because the signal stays in the room.
+- **Bluetooth:** short range (about 10 m) radio link between nearby devices such as phones, earbuds and keyboards (PAN).
+- **Wi-Fi:** radio-based wireless LAN (2.4 GHz and 5 GHz bands) that connects devices to a router within a building.
+
+**Unguided media compared**
+| | Microwave | Radio wave | Satellite | Infrared |
+|---|---|---|---|---|
+| Direction | Directional (line of sight) | Omnidirectional | Directional (via satellite) | Directional (line of sight) |
+| Range | Long, tower to tower | Medium | Very long (global) | Very short |
+| Passes through walls? | No | Yes | No | No |
+| Cost | Moderate | Low | Very high | Very low |
+| Typical use | Long-distance telecom | Radio, TV, Wi-Fi, mobile | TV, GPS, remote areas | Remote controls |
+
+#### Guided vs unguided media
+| | Guided (wired) | Unguided (wireless) |
+|---|---|---|
+| Path | Physical cable | Air or space |
+| Security | More secure; physical access needed | Less secure; signals can be intercepted |
+| Mobility | Fixed | Devices can move |
+| Interference | Less (especially fibre) | More |
+| Installation | Cabling is costly and slow | Quick, no cabling |
+| Speed | Generally higher and more stable | Generally lower and variable |
+| Examples | Twisted pair, coaxial, fibre | Microwave, radio, satellite, infrared |
+
+---
+
+### 8.7 Network topologies
+**Topology** is the way in which the nodes of a network are arranged and connected (the layout). The two kinds are the physical layout (the actual cabling) and the logical layout (how data flows).
+
+#### 1. Point-to-point link
+- A direct, dedicated link between **exactly two** devices.
+- *Advantages:* simple, full bandwidth for the two devices, fast and secure.
+- *Disadvantages:* connects only two devices, so it cannot be scaled; a network of many devices would need too many links.
+
+#### 2. Bus (linear) topology
+- All nodes connect to a single common cable called the **backbone (trunk)**, with **terminators** at both ends.
+- *Advantages:* easy and cheap to set up, uses the least cable, and works well for small networks. A node failing does not stop the others.
+- *Disadvantages:* a break in the main cable stops the entire network; hard to find faults; performance drops as more nodes are added (data collisions); limited cable length and number of nodes; low security because every node sees the data.
+
+#### 3. Star topology
+- Every node connects to a **central device** (hub or switch) by its own cable.
+- *Advantages:* easy to install and to add or remove nodes; **failure of one node or cable affects only that node**; easy to find and fix faults; good performance with a switch.
+- *Disadvantages:* **failure of the central hub/switch stops the whole network**; needs more cable than a bus; cost of the central device.
+
+#### 4. Ring topology
+- Each node connects to exactly **two neighbours**, forming a closed loop. Data travels in one direction (usually passed by a **token**).
+- *Advantages:* orderly access (no collisions), equal chance for all nodes, performs reasonably well under heavy load.
+- *Disadvantages:* a failure of one node or cable can break the whole ring (unless it is a dual ring); adding or removing a node disrupts the network; troubleshooting is hard; data passes through every node, so it is slower.
+
+#### 5. Mesh topology
+- Every node is connected to **every other node**. A fully connected mesh of *n* nodes needs **n(n-1)/2** links, and each node needs *n-1* ports.
+- *Advantages:* very reliable (many alternative paths, no single point of failure); dedicated links give high speed; easy to find faults; good security.
+- *Disadvantages:* very expensive and complex because of the amount of cabling and ports; difficult to install and maintain; unsuitable for large networks.
+
+#### 6. Tree topology
+- A **hierarchical** layout with a root node at the top and branches below; it combines star and bus ideas (a bus backbone linking several star networks).
+- *Advantages:* easy to expand by adding branches; the network is divided into sections that are easy to manage; a fault can be limited to its branch.
+- *Disadvantages:* the backbone or root failing splits the network or stops it; more cabling and a more complex set-up; costly to maintain.
+
+**Topologies compared**
+| | Bus | Star | Ring | Mesh | Tree |
+|---|---|---|---|---|---|
+| Cable needed | Least | More | Moderate | Most | More |
+| Cost | Low | Moderate | Moderate | High | Moderate to high |
+| Effect of one cable or node failing | Cable break stops all | Only that node | Whole ring can fail | Almost none | That branch only |
+| Central device | No | Yes (hub/switch) | No | No | Yes (root and hubs) |
+| Adding nodes | Easy, small limit | Very easy | Disrupts the ring | Hard | Easy |
+| Fault finding | Hard | Easy | Hard | Easy | Moderate |
+
+**Factors for choosing a topology:** cost (cable and devices), reliability (what happens when a part fails), expandability/scalability, speed and performance, ease of installation and maintenance, and security.
+
+---
+
+### 8.8 Identifying nodes on a network
+Every node needs an address so data reaches the right device.
+
+| | IP address | MAC address |
+|---|---|---|
+| Meaning | Logical address given to a device on a network | Physical hardware address of the network card (NIC) |
+| Size | IPv4: 32 bits (e.g. `192.168.1.10`, four numbers from 0 to 255). IPv6: 128 bits | 48 bits (e.g. `00:1A:2B:3C:4D:5E`), written in hexadecimal |
+| Assigned by | The network or ISP; can change | The manufacturer; fixed in the NIC |
+| Works at | Between networks (used by routers) | Within a local network (used by switches and bridges) |
+| Uniqueness | Unique on the network at a given time | Unique worldwide |
+
+A **domain name** (like `www.cbse.gov.in`) is the easy-to-remember name for an IP address; the DNS converts one to the other (see Chapter 9).
+
+---
+
+### 8.9 Network layout (case-study) questions
+Board case-study questions describe a few buildings and ask you to plan the network. A short checklist for the usual parts:
+1. **Server location:** place it in the building with the **maximum number of computers** (this keeps most of the traffic inside that building).
+2. **Layout/topology:** a **star topology** within each building (using a switch), and the buildings connected to each other in a star or bus layout.
+3. **Repeater:** needed on a cable run longer than about **100 m** (for twisted-pair cable), to regenerate the signal.
+4. **Cable:** twisted pair or Ethernet cable inside a building; **optical fibre** between buildings for speed and distance.
+5. **Devices:** a switch (or hub) in each building, a **router** to connect to another network or the Internet, and a **modem** for broadband.
+6. **Security:** install a **firewall** to guard against unauthorised access.
+7. **Network type:** inside one campus is a **LAN**; across cities is a **WAN**; across one city is a **MAN**.
+8. **Video conferencing / calls:** can use **VoIP** (Voice over Internet Protocol) over a broadband link.
+
+**Exam tip for 2-mark answers:** give the definition in one line and then two points (a feature or advantage and a limitation). For topologies, always write both an advantage and a disadvantage.
 
 ---
 
 ## Chapter 9: Computer Networks — II
 
-**Network Devices**
-| Device | Function |
+### 9.1 Network devices
+
+| Device | What it does |
 |---|---|
-| Modem | Converts digital signal to analog (and back) for transmission over telephone lines |
-| RJ-45 | Connector used for Ethernet/LAN cables |
-| NIC (Network Interface Card) | Hardware that allows a device to connect to a network |
-| Hub | Broadcasts incoming data to ALL ports (no intelligence) |
-| Switch | Sends data only to the specific destination port |
-| Repeater | Amplifies/regenerates a signal to extend transmission distance |
-| Bridge | Connects two LAN segments, filtering traffic between them |
-| Router | Connects different networks, routes data using IP addresses |
-| Gateway | Connects networks using different protocols, translates between them |
-| WiFi Card | Enables wireless network connectivity |
+| **Modem** (Modulator-Demodulator) | Converts digital data from a computer into analog signals for a telephone/cable line (**modulation**) and converts incoming analog signals back to digital (**demodulation**). Needed to connect to the Internet over a telephone or cable line |
+| **RJ-45** | An 8-pin connector fitted at the end of twisted-pair (Ethernet) cable, which plugs into the NIC, hub or switch. (RJ-11 is the smaller connector used for telephone lines) |
+| **NIC** (Network Interface Card) | A card that lets a computer connect to a network. Also called network adapter or LAN card. Each NIC has a unique **MAC address** |
+| **Hub** | A simple device with many ports. It receives data on one port and **broadcasts it to all other ports**, so every device gets the data. Slow and not secure |
+| **Switch** | A smart hub. It learns the MAC addresses of the devices and sends data **only to the port of the intended receiver**. Faster, more secure, and reduces traffic |
+| **Repeater** | Receives a weak signal, **regenerates (amplifies) it** and retransmits it, so the signal can travel a longer distance. Used when cable length exceeds the limit (about 100 m for twisted pair) |
+| **Bridge** | Connects **two LAN segments** that use the same protocol, and filters traffic using MAC addresses so only necessary data crosses over |
+| **Router** | Connects **different networks** (e.g. a LAN to the Internet) and forwards data packets between them by choosing the **best path** using IP addresses and routing tables |
+| **Gateway** | A device that connects networks that use **different protocols or architectures** and translates between them. It is the entry and exit point of a network |
+| **Wi-Fi card** | A wireless network card that lets a computer connect to a wireless network (Wi-Fi) using radio waves; no cable needed |
 
-**Network Protocols**
-| Protocol | Purpose |
-|---|---|
-| HTTP | Transfers web pages (Hypertext Transfer Protocol) |
-| FTP | Transfers files between computers |
-| TCP/IP | Core protocol suite governing how data is broken into packets, addressed, and delivered across networks |
-| SLIP/PPP | Protocols for connecting a computer to the Internet over a serial line/telephone |
-| VoIP | Voice over Internet Protocol — enables voice calls over the Internet |
-| Telnet | Allows remote login to another computer over a network |
+**Hub vs switch**
+| | Hub | Switch |
+|---|---|---|
+| Sends data to | All ports (broadcast) | Only the destination port |
+| Intelligence | None | Reads MAC addresses |
+| Speed and traffic | Slower, more collisions | Faster, less traffic |
+| Security | Low | Better |
+| Cost | Cheaper | Costlier |
 
-**Internetworking Terms**
-- **WWW**: the system of interlinked documents accessed via the Internet.
-- **Web Browser**: software to access/display web pages (Chrome, Firefox).
-- **Web Server**: software/hardware that hosts and serves web pages.
-- **URL**: the address used to locate a resource on the web.
-- **Domain Name System (DNS)**: translates human-readable domain names into IP addresses.
-- **Web Hosting**: service that makes a website accessible on the Internet.
-- **HTML**: the markup language used to structure web pages.
-- **XML**: a markup language for storing/transporting structured data (not for display, unlike HTML).
+**Router vs bridge vs gateway**
+| | Bridge | Router | Gateway |
+|---|---|---|---|
+| Connects | Two LAN segments | Different networks | Networks with different protocols |
+| Works with | MAC addresses | IP addresses | Protocols (converts them) |
+| Decision | Filters traffic | Chooses the best path | Translates data formats |
 
-**Exam tip**: Protocol and device tables above are very commonly tested as matching/short-answer questions — worth drilling as flashcards.
+---
+
+### 9.2 Network protocols
+A **protocol** is a set of rules that decides how data is formatted, sent, received and checked on a network. Devices must follow the same protocol to understand each other.
+
+| Protocol | Full form | Purpose (2-mark answer) | Port |
+|---|---|---|---|
+| **HTTP** | HyperText Transfer Protocol | Transfers web pages (hypertext, images, etc.) between a web server and a web browser. It follows a request-response model and sends data as plain text | 80 |
+| **HTTPS** | HTTP Secure | HTTP combined with **SSL/TLS encryption**, so data such as passwords and card numbers is protected during transfer | 443 |
+| **FTP** | File Transfer Protocol | Used to **upload and download files** between a client and a server over a network. Needs a login (or anonymous access) and sends data unencrypted | 21 |
+| **TCP** | Transmission Control Protocol | Breaks data into **packets**, numbers them, delivers them reliably and in order, and re-sends lost packets. It is **connection-oriented and reliable** | |
+| **IP** | Internet Protocol | Gives every device an **IP address** and **routes packets** from source to destination. It is connectionless and does not guarantee delivery | |
+| **TCP/IP** | | The set of protocols on which the Internet works. IP handles addressing and routing; TCP handles reliable delivery | |
+| **SLIP** | Serial Line Internet Protocol | An old, simple protocol to carry IP over a **serial line or dial-up** modem. It has no error checking, no authentication and supports IP only | |
+| **PPP** | Point-to-Point Protocol | The improved successor of SLIP. It supports **authentication, error detection and compression**, can work with several network protocols, and can assign an IP address dynamically | |
+| **SMTP** | Simple Mail Transfer Protocol | Used to **send** email from the sender's mail client to the mail server and to pass it between mail servers. It handles outgoing mail only | 25 (587 is common for submission) |
+| **POP3** | Post Office Protocol, version 3 | Used to **receive** email. It **downloads mail to the user's device** (usually deleting it from the server), so mail can be read offline on that one device | 110 |
+| **IMAP** | Internet Message Access Protocol | Used to **receive and manage** email **on the server**. Messages stay on the server, so the same mailbox can be seen and synchronised on many devices | 143 |
+| **VoIP** | Voice over Internet Protocol | Converts voice into **digital packets and sends them over the Internet** instead of the telephone network. Gives cheap or free voice and video calls (e.g. WhatsApp or Zoom calls) | |
+| **Telnet** | Telecommunication Network | Lets a user **log in to a remote computer** and work on it through a text-based terminal. It sends data unencrypted, so **SSH** (port 22) is used instead where security matters | 23 |
+
+**Email protocols compared**
+| | SMTP | POP3 | IMAP |
+|---|---|---|---|
+| Used for | Sending mail | Receiving mail | Receiving and managing mail |
+| Where mail is kept | Passes it on to the server | Downloaded to the device (removed from the server, by default) | Stays on the server |
+| Multiple devices | Not applicable | Poor (mail on one device) | Excellent (all devices stay in sync) |
+| Offline reading | Not applicable | Yes | Only the parts already downloaded |
+
+**MIME** (Multipurpose Internet Mail Extensions) is an extension that lets email carry attachments such as images, audio and documents, not only plain text.
+
+**Quick way to remember:** *SMTP sends; POP3 pulls it down; IMAP keeps it on the server.*
+
+**TCP vs IP**
+| | TCP | IP |
+|---|---|---|
+| Job | Reliable delivery, ordering, error recovery | Addressing and routing of packets |
+| Connection | Connection-oriented | Connectionless |
+| Reliability | Guaranteed delivery | Best effort, no guarantee |
+
+---
+
+### 9.3 Internetworking terms and concepts
+
+- **WWW (World Wide Web):** a system of interlinked hypertext documents (web pages) stored on web servers and accessed through the Internet with a browser. It was invented by **Tim Berners-Lee** (proposed in 1989 at CERN). **The Internet is the network; the WWW is one service that runs on it.**
+- **Web browser:** software used to request, fetch and display web pages (Chrome, Firefox, Edge).
+- **Web server:** a computer (and software) that stores websites and sends the requested pages to browsers.
+- **Website, web page and web address:** a *web page* is a single document; a *website* is a collection of related web pages; a *web address* is the location (URL) of a page.
+- **URL (Uniform Resource Locator):** the full address of a resource on the web.
+  `https://www.example.com/products/index.html`
+  - `https` = protocol, `www.example.com` = domain name, `/products/index.html` = path to the page.
+- **Domain name:** a human-readable name for a website's IP address, e.g. `cbse.gov.in`. It has a top-level part such as `.com`, `.org`, `.edu`, `.gov` or a country code like `.in`.
+- **DNS (Domain Name System):** the Internet's "phone book". It converts a domain name into the matching **IP address** (a DNS server does this lookup), because computers locate each other by IP address.
+- **Web hosting:** a service that provides space on a server to store a website and make it available on the Internet. Types: **free**, **shared** (many sites on one server), **dedicated** (one server for one site) and **cloud/VPS**.
+- **Web 2.0:** the interactive web: users can create and share content (social media, blogs, wikis, video sites).
+- **Web 3.0:** the "intelligent" or semantic web, where data is machine-readable and personalised, using AI, and more decentralised (blockchain-based ideas).
+
+**Markup languages**
+- **HTML (HyperText Markup Language):** the language used to **create and display** web pages, using predefined **tags** (`<h1>`, `<p>`, `<a>`).
+- **XML (eXtensible Markup Language):** used to **store and transport data** (not to display it), with **user-defined tags**. It is case-sensitive and strict about closing tags.
+- **DHTML (Dynamic HTML):** a combination of HTML, CSS and scripting (JavaScript) that makes pages **dynamic** and interactive, e.g. menus that change or content that updates without reloading.
+
+| | HTML | XML |
+|---|---|---|
+| Purpose | Display data | Describe and carry data |
+| Tags | Predefined | User-defined |
+| Case | Not case-sensitive | Case-sensitive |
+| Closing tags | Some are optional | Compulsory |
+
+| | Static web page | Dynamic web page |
+|---|---|---|
+| Content | Same for every visitor, fixed | Changes with user, time or database |
+| Built with | HTML/CSS | Scripting and database (DHTML, server-side code) |
+| Speed and cost | Faster, cheaper to build | Slower, costlier |
+| Update | Edited manually | Updates automatically from data |
+
+---
+
+### 9.4 Network security and protection methods
+
+**Common threats**
+- **Malware:** harmful software. Types: **virus** (attaches to files and spreads when they are run), **worm** (spreads by itself across a network), **Trojan horse** (looks useful but hides harmful code), **spyware** (secretly collects information), **adware** (shows unwanted ads), **ransomware** (locks files and demands money).
+- **Phishing:** fake emails or websites that trick users into giving passwords or card numbers.
+- **Spam:** unwanted bulk messages.
+- **Denial of Service (DoS) attack:** flooding a server or network with requests so legitimate users cannot use it (**DDoS** does this from many computers at once).
+- **Snooping:** unauthorised access to someone's data or messages. **Eavesdropping:** secretly listening to the communication in transit.
+- **Intrusion/unauthorised access:** getting into a system without permission.
+
+**Protection methods**
+- **Firewall:** a hardware or software barrier that monitors incoming and outgoing traffic and blocks anything that breaks the set security rules. It protects a network from unauthorised access.
+- **Antivirus software:** detects, blocks and removes malware; must be updated regularly.
+- **Authentication and strong passwords:** verifying the user (passwords, OTP, biometrics); two-factor authentication adds a second check.
+- **Encryption:** converting data into a coded form (using HTTPS, for example) so only the intended receiver can read it.
+- **Regular updates and backups:** patch software flaws and keep copies of important data.
+- **Safe browsing habits:** do not open unknown links or attachments, avoid public Wi-Fi for sensitive work.
+
+**Cookies**
+A **cookie** is a small text file that a website stores on the user's computer (through the browser) to remember information such as login status, preferences or items in a shopping cart. *Session cookies* last until the browser is closed; *persistent cookies* stay until they expire. They make browsing convenient but can track users' activity, which is a **privacy concern**; users can delete or block cookies in the browser settings.
+
+**Hackers vs crackers**
+| | Hacker | Cracker |
+|---|---|---|
+| Who | A skilled person who studies systems to find weaknesses | A person who breaks into systems with a harmful intent |
+| Intent | Often to improve security (ethical or "white hat" hacking) | To steal, damage or misuse data |
+| Legal? | Can be legal when permitted | Illegal |
+
+---
+
+**Exam tips for 2-mark answers**
+- For a protocol: write the **full form**, then **what it is used for**, and one distinguishing feature (for example "reliable" for TCP, "secure" for HTTPS).
+- For a device: write its **function** and **where it is used**.
+- For a difference question: give **two points** for each side, in a table if there is time.
 
 ---
 
@@ -877,7 +1178,7 @@ SELECT * FROM Student WHERE Email IS NOT NULL;
 ```
 **Exam trap**: `= NULL` never works — always use `IS NULL` / `IS NOT NULL`.
 
-**WHERE clause with operators**
+**WHERE clause with operators** (for `WHERE` vs `HAVING`, see Chapter 13)
 - Relational: `= != > < >= <=`
 - Logical: `AND OR NOT`
 - Range: `BETWEEN ... AND ...`
@@ -961,7 +1262,7 @@ FROM Student
 GROUP BY ClassID, Status;
 ```
 
-**HAVING clause** — filters groups AFTER aggregation (unlike `WHERE`, which filters rows before grouping, and cannot use aggregate functions).
+**HAVING clause** — filters **groups** after aggregation. It is always used together with `GROUP BY`.
 ```sql
 SELECT ClassID, AVG(Marks) AS AvgMarks
 FROM Student
@@ -969,7 +1270,76 @@ GROUP BY ClassID
 HAVING AVG(Marks) > 75;
 ```
 
-**Non-group expressions with GROUP BY** — generally, any column in the `SELECT` list that isn't inside an aggregate function must also appear in the `GROUP BY` clause, otherwise the result is ambiguous/invalid in strict SQL mode.
+#### WHERE vs HAVING (very important, asked almost every year)
+
+**Definition in one line:** `WHERE` filters **individual rows before grouping**; `HAVING` filters **groups after grouping and aggregation**.
+
+| | WHERE | HAVING |
+|---|---|---|
+| Filters | Individual **rows** | **Groups** formed by `GROUP BY` |
+| Applied | **Before** `GROUP BY` | **After** `GROUP BY` |
+| Aggregate functions (`SUM`, `AVG`, `COUNT`...) | **Cannot** be used | **Can** be used |
+| Used with | `SELECT`, `UPDATE`, `DELETE` | `SELECT` only (with `GROUP BY`) |
+| Position in query | Before `GROUP BY` | After `GROUP BY` |
+| Can it work without GROUP BY? | Yes | Normally used with `GROUP BY` |
+| Speed | Faster, because rows are removed early | Slower, because groups are built first |
+
+**Order in which a query is written and evaluated**
+```
+Written:    SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ...
+Evaluated:  FROM  ->  WHERE  ->  GROUP BY  ->  HAVING  ->  SELECT  ->  ORDER BY
+```
+This is why `WHERE` cannot see an aggregate such as `AVG(Salary)`: the groups do not exist yet when `WHERE` runs.
+
+**Worked example.** Table **EMP**:
+
+| EmpID | Name | Dept | Salary |
+|---|---|---|---|
+| 1 | Asha | HR | 30000 |
+| 2 | Ravi | IT | 45000 |
+| 3 | Meera | IT | 55000 |
+| 4 | Karan | HR | 25000 |
+| 5 | Neha | Sales | 40000 |
+| 6 | Omar | Sales | 20000 |
+| 7 | Tina | IT | 35000 |
+
+**(a) Only WHERE (a condition on a single row's column):**
+```sql
+SELECT Name, Salary FROM EMP WHERE Salary > 40000;
+```
+Output: Ravi 45000, Meera 55000.
+
+**(b) Only HAVING (a condition on an aggregate):** departments whose average salary is above 35000.
+```sql
+SELECT Dept, AVG(Salary) FROM EMP GROUP BY Dept HAVING AVG(Salary) > 35000;
+```
+Output: `IT | 45000`. (HR averages 27500 and Sales 30000, so both are dropped.)
+
+**(c) Wrong use of WHERE with an aggregate:**
+```sql
+SELECT Dept FROM EMP WHERE AVG(Salary) > 35000 GROUP BY Dept;
+-- ERROR: Invalid use of group function
+```
+
+**(d) Both together:** first keep rows with salary above 30000, then group them, then keep only departments with more than one such employee.
+```sql
+SELECT Dept, COUNT(*)
+FROM EMP
+WHERE Salary > 30000
+GROUP BY Dept
+HAVING COUNT(*) > 1;
+```
+Step by step: `WHERE` keeps Ravi (IT), Meera (IT), Neha (Sales) and Tina (IT); `GROUP BY` makes IT with 3 rows and Sales with 1 row; `HAVING COUNT(*) > 1` keeps only IT.
+Output: `IT | 3`.
+
+**Which one should I use? (rule of thumb)**
+- The condition is about a **column's value in each row** (`Salary > 30000`, `City = 'Delhi'`) → **WHERE**.
+- The condition is about a **summary of a group** (`AVG(Salary) > 35000`, `COUNT(*) > 2`) → **HAVING**.
+- If a condition can be written in either place, prefer `WHERE`: it removes rows early and is faster.
+
+**Model answer for a 2-mark question:** "`WHERE` is used to filter rows before they are grouped and cannot contain aggregate functions, while `HAVING` is used to filter the groups produced by `GROUP BY` and can contain aggregate functions. Example: `SELECT Dept, AVG(Salary) FROM EMP WHERE Salary > 20000 GROUP BY Dept HAVING AVG(Salary) > 35000;`"
+
+**Non-group expressions with GROUP BY** — every column in the `SELECT` list that is not inside an aggregate function must also appear in the `GROUP BY` clause; otherwise the result is ambiguous and strict SQL mode raises an error.
 
 **Joins**
 - **Cartesian Product**: combining every row of one table with every row of another (no condition).
@@ -1277,10 +1647,65 @@ con.close()
 
 ---
 
-### Teaching sequence recap (mapped to this book's 14 chapters)
-1. **Chapters 1-4** (Python fundamentals + functions + modules) — build first, foundational for everything else
-2. **Chapters 5-6** (Exceptions + File Handling) — next, needed for the project later
-3. **Chapter 7** (Data Structures/Stacks) — can run in parallel with 5-6, fairly self-contained
-4. **Chapters 8-9** (Networks I & II) — mostly theory/definitions, compress into fewer, denser sessions
-5. **Chapters 10-13** (Database + SQL) — your strongest teaching ground, build steadily with lots of hands-on querying
-6. **Chapter 14** (Python-MySQL interface) — capstone, ties everything together into the practical project
+## Appendix: Frequently Asked "Differentiate Between" Questions (2 marks)
+
+Each row gives the two points that usually earn full marks. Fuller tables are in the chapters named in brackets.
+
+**Python**
+| Differentiate | Point 1 | Point 2 |
+|---|---|---|
+| Mutable vs immutable (Ch 1) | Mutable objects can be changed in place (list, dict) | Immutable objects cannot (int, str, tuple) |
+| List vs tuple (Ch 2) | List is mutable, written in `[ ]` | Tuple is immutable, written in `( )`, and is faster |
+| `sort()` vs `sorted()` (Ch 2) | `L.sort()` sorts the list in place and returns `None` | `sorted(L)` returns a new sorted list and leaves `L` unchanged |
+| Local vs global variable (Ch 3) | Local is created inside a function and exists only there | Global is created outside functions and is visible everywhere (modify it inside a function with `global`) |
+| Parameter vs argument (Ch 3) | Parameter is the variable in the function definition | Argument is the actual value passed in the call |
+| `break` vs `continue` (Ch 1) | `break` ends the loop completely | `continue` skips to the next iteration |
+| `import m` vs `from m import f` (Ch 4) | Call as `m.f()` | Call directly as `f()` |
+| Syntax error vs exception (Ch 5) | Syntax error is found before running and stops the program from starting | Exception occurs at run time in valid code |
+| `append()` vs `extend()` (Ch 2) | `append(x)` adds `x` as one element | `extend(seq)` adds each element of `seq` |
+
+**Files**
+| Differentiate | Point 1 | Point 2 |
+|---|---|---|
+| Text vs binary file (Ch 6) | Text stores readable characters with line endings | Binary stores raw bytes (used with `pickle`) |
+| `'w'` vs `'a'` mode (Ch 6) | `'w'` erases existing content | `'a'` keeps content and adds at the end |
+| `read()` vs `readline()` vs `readlines()` (Ch 6) | `read()` gives the whole file as one string | `readline()` gives one line; `readlines()` gives a list of all lines |
+| `write()` vs `writelines()` (Ch 6) | `write()` writes one string | `writelines()` writes a list of strings (neither adds `\n`) |
+| `tell()` vs `seek()` (Ch 6) | `tell()` returns the current file pointer position | `seek(offset, whence)` moves the pointer |
+| `pickle.dump()` vs `pickle.load()` (Ch 6) | `dump()` writes an object to a binary file | `load()` reads the next object back |
+| Stack vs queue (Ch 7) | Stack is LIFO: insert and delete at the same end (top) | Queue is FIFO: insert at the rear, delete from the front |
+
+**Networks**
+| Differentiate | Point 1 | Point 2 |
+|---|---|---|
+| LAN vs WAN (Ch 8) | LAN covers a building or campus, faster, privately owned | WAN covers cities and countries, slower, uses leased or public links |
+| Guided vs unguided media (Ch 8) | Guided uses a physical cable | Unguided travels through air or space |
+| Circuit vs packet switching (Ch 8) | Circuit uses a dedicated path for the whole session | Packet splits data into packets that take independent routes |
+| IP address vs MAC address (Ch 8) | IP is a logical address, can change | MAC is a physical address fixed in the NIC |
+| Hub vs switch (Ch 9) | Hub broadcasts to all ports | Switch sends only to the intended port |
+| Router vs bridge (Ch 9) | Router connects different networks using IP addresses | Bridge connects LAN segments using MAC addresses |
+| POP3 vs IMAP (Ch 9) | POP3 downloads mail to one device | IMAP keeps mail on the server, synced on all devices |
+| HTTP vs HTTPS (Ch 9) | HTTP sends data as plain text | HTTPS encrypts data using SSL/TLS |
+| HTML vs XML (Ch 9) | HTML displays data with predefined tags | XML stores and carries data with user-defined tags |
+| Hacker vs cracker (Ch 9) | Hacker finds weaknesses, often to improve security | Cracker breaks in to steal or damage |
+
+**Databases and SQL**
+| Differentiate | Point 1 | Point 2 |
+|---|---|---|
+| Degree vs cardinality (Ch 10) | Degree is the number of columns (attributes) | Cardinality is the number of rows (tuples) |
+| Primary vs candidate vs alternate key (Ch 10) | Primary key is the chosen candidate key (unique, not NULL) | Alternate keys are the candidate keys that were not chosen |
+| Primary key vs foreign key (Ch 10) | Primary key uniquely identifies a row in its own table | Foreign key refers to the primary key of another table |
+| `CHAR` vs `VARCHAR` (Ch 11) | `CHAR(n)` is fixed length and pads with spaces | `VARCHAR(n)` is variable length and uses only the space needed |
+| `UNIQUE` vs `DISTINCT` (Ch 11) | `UNIQUE` is a constraint that prevents duplicate values being stored | `DISTINCT` is a `SELECT` keyword that removes duplicates from the result |
+| Primary key vs `UNIQUE` (Ch 12) | Primary key: one per table, no NULL | `UNIQUE`: many per table, NULL allowed |
+| `DELETE` vs `DROP TABLE` (Ch 12) | `DELETE` removes selected rows; the table stays | `DROP TABLE` removes the table structure and data |
+| `ALTER` vs `UPDATE` (Ch 12) | `ALTER` changes the structure of a table | `UPDATE` changes the data in rows |
+| DDL vs DML (Ch 10/12) | DDL defines structure (`CREATE`, `ALTER`, `DROP`) | DML changes data (`INSERT`, `UPDATE`, `DELETE`) |
+| **`WHERE` vs `HAVING`** (Ch 13) | `WHERE` filters rows before grouping; no aggregates | `HAVING` filters groups after `GROUP BY`; aggregates allowed |
+| Cartesian product vs equi-join (Ch 13) | Cartesian product pairs every row with every row | Equi-join keeps only the rows whose join columns match |
+| `COUNT(*)` vs `COUNT(col)` (Ch 13) | `COUNT(*)` counts all rows | `COUNT(col)` counts only rows where `col` is not NULL |
+| `fetchone()` vs `fetchall()` (Ch 14) | `fetchone()` returns the next single row | `fetchall()` returns all remaining rows as a list |
+| `commit()` vs `rollback()` (Ch 14) | `commit()` permanently saves the changes | `rollback()` cancels the changes since the last commit |
+
+---
+
