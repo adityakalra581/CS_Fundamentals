@@ -427,32 +427,56 @@ with open("out.txt", "a") as f:    # appends without erasing
 
 ### File pointer: tell() and seek()
 
-The **file pointer** marks the position (in bytes) from where the next read or write will happen. It moves forward automatically as you read or write.
+The **file pointer** marks the position (counted in **bytes** from the start of the file) where the next read or write will happen. It moves forward automatically as you read or write.
 
 - **`f.tell()`** returns the current position of the file pointer.
-- **`f.seek(offset, whence)`** moves the pointer.
-  - `offset`: number of bytes to move.
-  - `whence` (optional): `0` = from the beginning (default), `1` = from the current position, `2` = from the end.
+- **`f.seek(offset, whence)`** moves the file pointer.
+  - `offset` is the number of bytes to move.
+  - `whence` says **what the offset is counted from**. It is optional and defaults to `0`.
+
+**The three values of `whence`**
+| `whence` | Also written as | Offset is counted from | Typical use |
+|---|---|---|---|
+| `0` (default) | `os.SEEK_SET` | The **beginning** of the file | `f.seek(0)` goes back to the start; `f.seek(6)` goes to byte 6 |
+| `1` | `os.SEEK_CUR` | The **current** position of the pointer | `f.seek(5, 1)` moves 5 bytes forward; `f.seek(-5, 1)` moves 5 bytes back |
+| `2` | `os.SEEK_END` | The **end** of the file | `f.seek(0, 2)` jumps to the end; `f.seek(-5, 2)` goes to 5 bytes before the end |
+
+So yes: **`whence = 2` means "measure from the end of the file"**, and `f.seek(0, 2)` is the usual way to jump to the end. Because the offset is counted from the end, a **negative offset moves backward** into the file (positive offsets would go past the end).
 
 ```python
-# story.txt contains:  Hello World
-#                      Python
-f = open("story.txt", "r")
+# demo.txt contains these 18 characters:  Hello World\nPython
+f = open("demo.txt", "r")
 print(f.tell())        # 0   (pointer at the start)
 print(f.read(5))       # Hello
 print(f.tell())        # 5
-f.seek(6)              # jump to byte 6
+f.seek(6)              # same as f.seek(6, 0): go to byte 6 from the start
 print(f.read(5))       # World
-f.seek(0)              # back to the start
-print(f.readline())    # Hello World
+f.seek(0)              # back to the very start
 f.seek(0, 2)           # jump to the end of the file
-print(f.tell())        # total size of the file in bytes
+print(f.tell())        # 18  (the file size in bytes)
+f.close()
+
+# Binary mode allows every combination of offset and whence
+f = open("demo.txt", "rb")
+f.seek(-6, 2)          # 6 bytes before the end
+print(f.read())        # b'Python'
+f.seek(0)              # to the start
+f.seek(6, 1)           # 6 bytes forward from the current position (0), so byte 6
+print(f.read(5))       # b'World'
 f.close()
 ```
-- In **text mode**, use `seek(offset)` / `seek(offset, 0)`, plus `seek(0, 2)` to reach the end. Seeking relative to the current position or the end with a non-zero offset works only in **binary mode** (for example `f.seek(-10, 2)` on a file opened with `'rb'`).
+
+**Text mode restriction (an important exam point):** in a file opened in **text mode** (`'r'`, `'w'`, `'a'`...), only these seeks are allowed:
+- `f.seek(offset)` or `f.seek(offset, 0)`, which counts from the start
+- `f.seek(0, 1)` (stay where you are) and `f.seek(0, 2)` (go to the end)
+
+Any other end-relative or current-relative seek, such as `f.seek(-5, 2)` or `f.seek(3, 1)`, raises `io.UnsupportedOperation`. To move relative to the current position or the end by a non-zero amount, open the file in **binary mode** (`'rb'`, `'rb+'`).
+
+**Other points**
 - `seek(0)` is the standard way to re-read a file from the top without reopening it.
 - After `read()` consumes the whole file, the pointer sits at the end, so a second `read()` returns an empty string unless you `seek(0)` first.
 - Modes `'r+'`, `'w+'`, `'a+'` let you read and write the same file, and `seek()` decides where the next operation happens.
+- `tell()` and `seek()` count **bytes**, not lines or characters. For plain English text one character is one byte, so the two agree.
 
 ---
 
